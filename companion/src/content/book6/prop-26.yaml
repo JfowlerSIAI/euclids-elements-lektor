@@ -1,6 +1,6 @@
 id: VI.26
 kind: theorem
-title: A similar parallelogram at a common angle lies about the diameter
+title: A similar, similarly situated parallelogram at a common angle lies about the diameter
 
 paraphrase: |
   If a parallelogram {AF} similar to {ABCD}, and similarly placed, is cut from it at the common angle {DAB}, then {AF}
@@ -53,7 +53,7 @@ steps:
     text: "If from a parallelogram there be taken away a parallelogram similar and similarly situated to the whole and having a common angle with it, it is about the same diameter with the whole"
     highlight: [ABCD, AF, AC]
     hint: |
-      Converse of [[VI.24]]: similar and at a common corner ⇒ on the same diagonal.
+      Converse of [[VI.24]]: similar and similarly situated at a common corner ⇒ on the same diagonal.
 
   - part: setting-out
     text: "For from the parallelogram ABCD let there be taken away the parallelogram AF similar and similarly situated to ABCD, and having the angle DAB common with it;"

@@ -195,5 +195,6 @@ commentary: |
   A clever construction turns an angle condition into a length condition: the parallel {CE} makes the
   triangle {ACE} isosceles, so the side {AC} can be "moved" onto the line {BA}, where [[VI.2]] applies.
 
-  The external-bisector version (the bisector of the exterior angle cuts {BC} produced in the same ratio) is
-  not in Euclid; Heath gives it in his note, attributing it to Simson ("VI. A").
+  When $AB \ne AC$, the bisector of the exterior angle at {A} cuts {BC} produced in the same ratio.
+  When $AB = AC$, it is parallel to {BC}. Heath gives the external-bisector theorem in his note,
+  attributing it to Simson ("VI. A").

@@ -83,8 +83,8 @@ steps:
     highlight: [BE, CM, angFCE, angCBL]
     adds: [Ep, CBLE, L, E, Fp, CEMF, M, F, BC, CF, CE, LE, EM, angFCE, angCBL]
     hint: |
-      Convert both figures into parallelograms on adjacent bases {BC} and {CE}, of the same height ([[I.44]],
-      [[I.45]]).
+      Apply {BE} to {BC} and {CM} to {CE} ([[I.44]], [[I.45]]). To see the common height,
+      take {BC} and {CF} as bases.
 
   - part: proof
     text: "Therefore BC is in a straight line with CF, and LE with EM."
