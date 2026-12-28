@@ -3,8 +3,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { findWitness, MultiplesGrid } from "../src/components/MultiplesGrid";
-import { chain, type ChainOrder } from "../src/components/Proportions";
+import { chain, chainRatios, type ChainOrder } from "../src/components/Proportions";
 import { items } from "../src/lib/corpus";
+import { positiveValues, type Figure } from "../src/lib/measure";
 
 const magnitudes = [
   [40, 50, 60, 40],
@@ -21,6 +22,28 @@ it.each<ChainOrder>(["ordered", "perturbed"])("ex aequali, %s: the hypotheses ho
     expect(second).toBeCloseTo(b / c, 9);
     expect(d / f).toBeCloseTo(a / c, 9);
   }
+});
+
+it.each<ChainOrder>(["ordered", "perturbed"])("ex aequali, %s: the ratios shown are those of the magnitudes, and equal ones print alike", (order) => {
+  // In the last, A : C is 0.8125, a tie at three places: (D : E)(E : F) comes out just below it.
+  for (const [a, b, c, d] of [...magnitudes, [65, 50, 80, 40]]) {
+    const { e, f } = chain(order, a, b, c, d);
+    const size: Record<string, number> = { A: a, B: b, C: c, D: d, E: e, F: f };
+    const { above, below, ends } = chainRatios(order, a, b, c);
+    for (const { names, value } of [...above, ...below]) expect(value, names.join(" : ")).toBeCloseTo(size[names[0]] / size[names[1]], 9);
+    for (const pair of [above, below]) expect(pair[0].value * pair[1].value).toBeCloseTo(ends, 9);
+    for (const tone of [1, 2]) {
+      const [x, y] = [...above, ...below].filter((r) => r.tone === tone);
+      expect(x.value).toBe(y.value);
+    }
+  }
+});
+
+it("a figure with a magnitude of no size gives no reading, rather than a stale or infinite one", () => {
+  const line = (length: number) => ({ dimension: 1, A: { dimension: 0, x: 30, y: 30 }, B: { dimension: 0, x: 30 + length, y: 30 } });
+  const figure = (lengths: Record<string, number>): Figure => ({ lookupElement: (n) => (n in lengths ? line(lengths[n]) : null) });
+  expect(positiveValues(figure({ A: 40, B: 50 }), ["A", "B"])).toEqual([40, 50]);
+  for (const a of [0, 1e-12, Infinity, NaN]) expect(positiveValues(figure({ A: a, B: 50 }), ["A", "B"]), String(a)).toBeNull();
 });
 
 it("alternation: A : B = C : D and A : C = B : D hold together and fail together", () => {

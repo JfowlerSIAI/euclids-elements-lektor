@@ -5,6 +5,7 @@
 // cell where they disagree is the witness Def. 7 asks for.
 import { useMemo, useState } from "react";
 import { useFigureValues } from "./useFigureValues";
+import { Vanished } from "./Vanished";
 
 export type GridPreset = { label: string; a: number; b: number; c: number; d: number };
 
@@ -76,12 +77,14 @@ export function MultiplesGrid({
   const presets = GRID_PRESETS[mode];
   const [v, setV] = useState(presets[0]);
   const N = (given ?? live)?.names ?? (["A", "B", "C", "D"] as const);
-  const followed = useFigureValues(live?.exprs);
+  const { values: followed, vanished } = useFigureValues(live?.exprs);
   const [win, setWin] = useState({ m0: 0, n0: 0 }); // the grid shows m0+1 … m0+G, n0+1 … n0+G
   const [hover, setHover] = useState<{ m: number; n: number } | null>(null);
 
   const [a, b, c, d] = given?.values ?? followed ?? [v.a, v.b, v.c, v.d];
   const witness = useMemo(() => findWitness(a, b, c, d), [a, b, c, d]);
+  if (vanished) return <Vanished />;
+
   const same = cmp(a * d, b * c) === 0;
   const inView = (m: number, n: number) => m > win.m0 && m <= win.m0 + G && n > win.n0 && n <= win.n0 + G;
 

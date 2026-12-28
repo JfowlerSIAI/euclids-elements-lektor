@@ -5,6 +5,7 @@
 import { useState, type ReactNode } from "react";
 import { MultiplesGrid } from "./MultiplesGrid";
 import { useFigureValues } from "./useFigureValues";
+import { Vanished } from "./Vanished";
 
 const fmt = (x: number) => (Number.isFinite(x) ? x.toFixed(3) : "—");
 
@@ -14,8 +15,10 @@ const fmt = (x: number) => (Number.isFinite(x) ? x.toFixed(3) : "—");
  * fourth proportional, so both pairs agree; the slider spoils D, and both fail.
  */
 export function Alternation() {
-  const [a, b, c, fourth] = useFigureValues(["A", "B", "C", "D"]) ?? [60, 50, 55, (50 * 55) / 60];
+  const { values, vanished } = useFigureValues(["A", "B", "C", "D"]);
   const [percent, setPercent] = useState(100);
+  if (vanished) return <Vanished />;
+  const [a, b, c, fourth] = values ?? [60, 50, 55, (50 * 55) / 60];
   const d = (fourth * percent) / 100;
   return (
     <div className="wg">
@@ -64,6 +67,31 @@ export function chain(order: ChainOrder, a: number, b: number, c: number, d: num
   return { e, f: (e * b) / a }; // A : B = E : F
 }
 
+type Tone = 1 | 2;
+type Ratio = { names: [string, string]; value: number; tone: Tone };
+
+/**
+ * The ratios chained above (A, B, C) and below (D, E, F), and A : C = D : F. Those
+ * equal by hypothesis share one value, and so a tone: worked out again from E and F
+ * they could fall on the other side of a rounding tie, and be printed unequal.
+ */
+export function chainRatios(order: ChainOrder, a: number, b: number, c: number): { above: Ratio[]; below: Ratio[]; ends: number } {
+  const first = { value: a / b, tone: 1 as Tone };
+  const second = { value: b / c, tone: 2 as Tone };
+  const [de, ef] = order === "ordered" ? [first, second] : [second, first];
+  return {
+    above: [
+      { names: ["A", "B"], ...first },
+      { names: ["B", "C"], ...second },
+    ],
+    below: [
+      { names: ["D", "E"], ...de },
+      { names: ["E", "F"], ...ef },
+    ],
+    ends: a / c,
+  };
+}
+
 // Centres of the three columns, and of the two gaps between them, where the links run.
 const COL = [60, 181, 302];
 const MID = [120.5, 241.5];
@@ -71,18 +99,28 @@ const BAR = 84;
 
 export function RatioChain({ order: initial }: { order: ChainOrder }) {
   const [order, setOrder] = useState(initial);
-  const [a, b, c, d] = useFigureValues(["A", "B", "C", "D"]) ?? [40, 50, 60, 40];
+  const { values, vanished } = useFigureValues(["A", "B", "C", "D"]);
+  const [a, b, c, d] = values ?? [40, 50, 60, 40];
+  const tabs = (
+    <div className="tabs wg-tabs" role="tablist">
+      {(["ordered", "perturbed"] as const).map((o) => (
+        <button key={o} role="tab" aria-selected={order === o} className={order === o ? "on" : ""} onClick={() => setOrder(o)}>
+          {o === "ordered" ? "In order (V.22)" : "Crosswise (V.23)"}
+        </button>
+      ))}
+    </div>
+  );
+  if (vanished)
+    return (
+      <div className="wg">
+        {tabs}
+        <Vanished />
+      </div>
+    );
+
   const { e, f } = chain(order, a, b, c, d);
   const crossed = order === "perturbed";
-  // The ratios above and below, each with the colour of the one it is equal to.
-  const above = [
-    { names: ["A", "B"], value: a / b, tone: 1 },
-    { names: ["B", "C"], value: b / c, tone: 2 },
-  ];
-  const below = [
-    { names: ["D", "E"], value: d / e, tone: crossed ? 2 : 1 },
-    { names: ["E", "F"], value: e / f, tone: crossed ? 1 : 2 },
-  ];
+  const { above, below, ends } = chainRatios(order, a, b, c);
 
   const row = (names: string[], values: number[], y: number, labelY: number) => {
     const k = BAR / Math.max(...values); // each row on its own scale: the two may be of different kinds
@@ -100,12 +138,12 @@ export function RatioChain({ order: initial }: { order: ChainOrder }) {
     const [x1, x2] = [COL[i] + (i ? inset : 0), COL[i + 1] - (i ? 0 : inset)];
     return <path className={`rc-link rc-${tone}`} d={`M${x1} ${tip}V${spine}H${x2}V${tip}`} />;
   };
-  const ratioText = (r: { names: string[]; value: number; tone: number }, x: number, y: number) => (
+  const ratioText = (r: Ratio, x: number, y: number) => (
     <text className={`fig-note rc-text rc-${r.tone}`} x={x} y={y} textAnchor="middle">
       {r.names.join(" : ")} = {fmt(r.value)}
     </text>
   );
-  const product = (whole: string, rs: typeof above): ReactNode => (
+  const product = (whole: string, rs: Ratio[]): ReactNode => (
     <tr>
       <th scope="row">{whole}</th>
       {rs.map((r, i) => (
@@ -114,19 +152,13 @@ export function RatioChain({ order: initial }: { order: ChainOrder }) {
           <span className={`rc-val rc-${r.tone}`}>{fmt(r.value)}</span>
         </td>
       ))}
-      <td>= {fmt(rs[0].value * rs[1].value)}</td>
+      <td>= {fmt(ends)}</td>
     </tr>
   );
 
   return (
     <div className="wg">
-      <div className="tabs wg-tabs" role="tablist">
-        {(["ordered", "perturbed"] as const).map((o) => (
-          <button key={o} role="tab" aria-selected={order === o} className={order === o ? "on" : ""} onClick={() => setOrder(o)}>
-            {o === "ordered" ? "In order (V.22)" : "Crosswise (V.23)"}
-          </button>
-        ))}
-      </div>
+      {tabs}
       <svg
         viewBox="0 0 362 206"
         role="img"

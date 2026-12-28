@@ -172,6 +172,18 @@ export function evaluate(f: Figure, src: string): number {
   }
 }
 
+/** Smaller than this (in pixels, square pixels or degrees), a magnitude counts as nothing. */
+const NOTHING = 1e-6;
+
+/**
+ * Several magnitudes at once, or null if any has vanished. One of no size has no
+ * ratio to the others (V.Def.4), and what is constructed from it may be infinite.
+ */
+export function positiveValues(f: Figure, exprs: readonly string[]): number[] | null {
+  const vs = exprs.map((e) => evaluate(f, e));
+  return vs.every((x) => Number.isFinite(x) && x > NOTHING) ? vs : null;
+}
+
 /** Values the same up to rounding in the figure's arithmetic. */
 export function agree(vs: number[]) {
   if (vs.length < 2 || vs.some((v) => !Number.isFinite(v))) return false;
