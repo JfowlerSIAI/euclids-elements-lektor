@@ -239,8 +239,9 @@ reconstruction:
         If both are $\ge 90^\circ$, the isosceles triangle {BGC} would have two angles $\ge 90^\circ$: impossible.
         $\blacksquare$
   closing: |
-    The law of sines shows what is going on: $\sin C = \frac{AB}{BC}\sin A$ fixes $\sin C$, which leaves two
-    candidates for $C$, one acute and one obtuse. The hypothesis picks one.
+    By the law of sines, $\sin C = \frac{AB}{BC}\sin A = \sin F$. If the common sine is 1, both angles
+    are right. Otherwise the two angles with that sine are supplementary, one acute and one obtuse.
+    The hypothesis rules out one acute and one obtuse angle, so $C = F$.
 
 commentary: |
   Joyce notes that Book I has no side-side-angle congruence theorem to match this similarity theorem. The

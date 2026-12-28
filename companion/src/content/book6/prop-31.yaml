@@ -108,7 +108,7 @@ steps:
     text: "so that, in addition, as BC is to BD, DC, so is the figure on BC to the similar and similarly described figures on BA, AC."
     highlight: [BC, BD, DC, BCFE, ABHG, CANK]
     hint: |
-      Invert both and add the consequents ([[V.24]], with inversion).
+      Invert both proportions, add the antecedents by [[V.24]], then invert the result.
     explain:
       implicit: |
         From $BD : BC = [BA\text{-figure}] : [BC\text{-figure}]$ and $DC : BC = [AC\text{-figure}] : [BC\text{-figure}]$,
