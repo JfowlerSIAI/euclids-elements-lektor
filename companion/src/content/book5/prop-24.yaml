@@ -41,6 +41,8 @@ diagram:
     HE: EH
   caption: |
     {F} is constructed so that $AB : C = DE : F$, and {H} so that $BG : C = EH : F$. Slide {A}, {B}, {G}, {D}, {E}.
+    {AG} is the sum of {AB} and {BG} only while {B} lies between {A} and {G}, and {DH} the sum of {DE} and {EH} only
+    while {E} lies between {D} and {H}; otherwise they are differences.
 
 steps:
   - part: enunciation
