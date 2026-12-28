@@ -196,5 +196,5 @@ commentary: |
   triangle {ACE} isosceles, so the side {AC} can be "moved" onto the line {BA}, where [[VI.2]] applies.
 
   When $AB \ne AC$, the bisector of the exterior angle at {A} cuts {BC} produced in the same ratio.
-  When $AB = AC$, it is parallel to {BC}. Heath gives the external-bisector theorem in his note,
-  attributing it to Simson ("VI. A").
+  When $AB = AC$, it is parallel to {BC}. This external-bisector theorem is not in
+  Euclid; Heath gives it in his note, attributing it to Simson ("VI. A").
