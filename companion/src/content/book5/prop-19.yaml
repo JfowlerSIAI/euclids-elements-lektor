@@ -34,7 +34,8 @@ diagram:
     BE: EB
     DF: FD
   caption: |
-    {F} is placed so that $AB : CD = AE : CF$. Slide {E}, or the ends of the lines.
+    {F} is placed so that $AB : CD = AE : CF$. Slide {E} or the ends of the lines.
+    Keep {E} between {A} and {B}, and {C} to the left of {D}, so that {F} falls between {C} and {D}.
 
 steps:
   - part: enunciation
@@ -106,8 +107,9 @@ reconstruction:
     separation achieves the same without multiplying magnitudes by ratios.
 
 commentary: |
-  The porism after V.19 — *convertendo*: if $A : B = C : D$ then $A : (A - B) = C : (C - D)$
-  ([[V.Def.16]]) — does not follow from V.19 itself, as the bracket signals. Heath and Heiberg both regard
+  The porism after V.19 (*convertendo*) says that if $A : B = C : D$ with $A > B$ and $C > D$,
+  then $A : (A - B) = C : (C - D)$. The result
+  ([[V.Def.16]]) does not follow from V.19 itself, as the bracket signals. Heath and Heiberg both regard
   it as an early interpolation. Joyce notes that it follows instead from the two previous propositions with
   inversion — separando ([[V.17]]) gives $(A - B) : B = (C - D) : D$, inverting gives
   $B : (A - B) = D : (C - D)$, and componendo ([[V.18]]) gives $A : (A - B) = C : (C - D)$ — and so holds

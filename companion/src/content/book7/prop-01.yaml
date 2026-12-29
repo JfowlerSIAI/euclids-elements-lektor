@@ -40,7 +40,8 @@ diagram:
   aliases: { BA: AB, DC: CD, AF: FA, CG: GC, AH: HA }
   caption: |
     Numbers are drawn as lines. {CD} fits once into {AB} with {FA} left over, {FA} twice into {CD} leaving
-    {GC}, {GC} once into {FA} leaving the unit {HA}. Drag {A}, {C} or {H} to change the numbers.
+    {GC}, {GC} once into {FA} leaving the unit {HA}. With {HA} as unit the numbers are 11 and 8.
+    Drag {A}, {C} or {H} to move or rescale the example, keeping {A} above {H} and the columns in view.
 
 steps:
   - part: enunciation
@@ -91,8 +92,8 @@ steps:
     text: "let CD, measuring BF, leave FA less than itself, let AF, measuring DG, leave GC less than itself, and let GC, measuring FH, leave an unit HA."
     highlight: [BF, FA, DG, GC, FH, HA]
     hint: |
-      Write out the algorithm: {CD} goes into {BF} leaving {FA}; {FA} into {DG} leaving {GC}; {GC} into
-      {FH} leaving the unit {HA}.
+      Divide by subtraction. {CD} goes into {AB} leaving {FA}, then {FA} into {CD} leaving {GC}.
+      Finally {GC} goes into {FA} leaving the unit {HA}.
     explain:
       did: |
         Names the stages of the subtraction in the figure. In the figure the quotients are 1, 2 and 1; Euclid's words

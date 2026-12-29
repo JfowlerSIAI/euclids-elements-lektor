@@ -258,7 +258,7 @@ function Readouts({ rows, fig }: { rows: ReadoutRow[]; fig: Figure; tick: number
               </span>
             ))}
             {ok && (
-              <span className="ro-ok" title="These agree, however the figure is dragged">
+              <span className="ro-ok" title="These values agree in this position.">
                 ✓
               </span>
             )}

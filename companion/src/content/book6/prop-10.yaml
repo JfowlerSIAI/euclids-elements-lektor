@@ -59,7 +59,8 @@ diagram:
     EC: CE
   given: [A, B, C, ABC, D, E, AB, AC, CE, ED, DA]
   caption: |
-    Slide {D}, {E} along {AC} or drag {A}, {B}, {C}: {F} and {G} cut {AB} in the same ratios.
+    Slide {D} and {E} along {AC} or drag {A}, {B}, {C}. Keep the points in the order {A}, {D}, {E}, {C}
+    so that {F} and {G} cut {AB} in the same order and ratios.
 
   equal:
     - [DH, FG]

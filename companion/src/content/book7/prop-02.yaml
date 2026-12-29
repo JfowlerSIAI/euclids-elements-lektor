@@ -3,9 +3,10 @@ kind: problem
 title: The greatest common measure of two numbers (the Euclidean algorithm)
 
 paraphrase: |
-  To find the greatest common divisor of two numbers that are not coprime: subtract the smaller from the
-  larger repeatedly, then the remainder from the smaller, and so on, until one remainder measures the one
-  before it. That remainder is the greatest common measure.
+  For two numbers with a common divisor greater than one, take {AB} at least as large as {CD}. If {CD}
+  measures {AB}, it is already the greatest common measure. Otherwise subtract {CD} from {AB} as often
+  as possible and repeat with {CD} and the remainder. The first remainder that measures the preceding
+  number is the greatest common measure.
 
 diagram:
   width: 120
@@ -36,8 +37,10 @@ diagram:
     - "FC;line;connect;F,C;0;0;0"
   aliases: { BA: AB, DC: CD, AE: EA, CF: FC }
   caption: |
-    {CD} measures {BE} leaving {EA}; {EA} measures {DF} leaving {FC}; {FC} measures {AE} exactly, so {CF} is
-    the greatest common measure. {G} is the supposed greater common measure of the proof by contradiction.
+    Keep {C} above {F} and the columns in view. From {AB} take away {BE}, a multiple of {CD}.
+    From {CD} take away {DF}, a multiple of the remainder {EA}.
+    The new remainder {FC} measures {AE} exactly, so {CF} is the greatest common measure. {G} is the
+    supposed greater common measure of the proof by contradiction.
 
 steps:
   - part: enunciation
@@ -52,7 +55,7 @@ steps:
     text: "Let AB, CD be the two given numbers not prime to one another."
     highlight: [AB, CD]
     hint: |
-      The two numbers {AB} > {CD}, not coprime.
+      Take {AB} ≥ {CD}. They have a common divisor greater than one.
 
   - part: specification
     text: "Thus it is required to find the greatest common measure of AB, CD."
@@ -64,7 +67,7 @@ steps:
     text: "If now CD measures AB—and it also measures itself—CD is a common measure of CD, AB."
     highlight: [CD, AB]
     hint: |
-      Easy case first: if the smaller measures the larger, it is a common measure.
+      If {CD} measures {AB}, it is a common measure. This includes the case {AB} = {CD}.
 
   - part: proof
     text: "And it is manifest that it is also the greatest; for no greater number than CD will measure CD."
@@ -102,7 +105,7 @@ steps:
     text: "Now let CD, measuring BE, leave EA less than itself, let EA, measuring DF, leave FC less than itself, and let CF measure AE."
     highlight: [BE, EA, DF, FC]
     hint: |
-      In the figure: {CD} into {BE} leaves {EA}; {EA} into {DF} leaves {FC}; {CF} measures {AE} exactly.
+      {CD} goes into {AB} leaving {EA}, then {EA} into {CD} leaving {FC}. Now {CF} measures {AE} exactly.
     modern: |
       $a = q_1 b + r_1,\ b = q_2 r_1 + r_2,\ r_1 = q_3 r_2$.
 
