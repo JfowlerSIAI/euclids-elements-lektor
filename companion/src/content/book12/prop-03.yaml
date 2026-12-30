@@ -70,7 +70,7 @@ diagram:
     - "BAC;polygon;triangle;B,A,C;0;0;0"
     - "KHL;polygon;triangle;K,H,L;0;0;0"
     - "GFC;polygon;triangle;G,F,C;0;0;0"
-  aliases: { BC: CB, GC: CG, FE: EF, BE: EB, BK: KB, LC: CL, HE: EH, GE: EG, LK: KL, FK: KF, GF: FG, BD: DB, EA: AE, DK: KD, LD: DL, CA: AC }
+  aliases: { BC: CB, GC: CG, FE: EF, BE: EB, BK: KB, LC: CL, HE: EH, GE: EG, LK: KL, FK: KF, GF: FG, BD: DB, EA: AE, DK: KD, LD: DL, CA: AC, HDK: DHK }
   caption: |
     Pyramid *ABCD*; the midpoints of the edges are {E}, {F}, {G}, {H}, {K}, {L}. Drag to rotate.
 
@@ -175,7 +175,7 @@ steps:
     text: "And, since HK has been drawn parallel to AB, one of the sides of the triangle ADB, the triangle ADB is equiangular to the triangle DHK, and they have their sides proportional; therefore the triangle ADB is similar to the triangle DHK."
     highlight: [ADB, DHK]
     hint: |
-      {HK} ∥ {AB}: {ADB} ~ {DHK} ([[I.29]], [[VI.4]]).
+      {HK} ∥ {AB}: {ADB} ~ {HDK} ([[I.29]], [[VI.4]]).
 
   - part: proof
     text: "For the same reason the triangle DBC is also similar to the triangle DKL, and the triangle ADC to the triangle DLH."

@@ -44,7 +44,7 @@ diagram:
     - "CD;line;connect;C,D;0;0;0"
   aliases: { MNO: ONM, CG: DCKG, FA: AF, EB: BE, QC: CQ, RP: PR, BA: AB, CA: AC, DC: CD }
   caption: |
-    Squares {AF} on {AB} and {CG} on {CD} = 2{AC}; gnomon {MNO}.
+    Squares {AF|ABFL} on {AB} and {CG} on {CD} = 2{AC}; gnomon {MNO}.
 
 steps:
   - part: enunciation
@@ -61,15 +61,15 @@ steps:
 
   - part: construction
     text: "Let the squares AF, CG be described on AB, CD respectively, let the figure in AF be drawn, and let BE be drawn through."
-    highlight: [AF, CG]
+    highlight: [ABFL, CG]
     hint: |
-      Squares {AF}, {CG}; draw the figure.
+      Squares {AF|ABFL}, {CG}; draw the figure.
 
   - part: proof
     text: "Now, since the square on BA is five times the square on AC, AF is five times AH."
-    highlight: [AF]
+    highlight: [ABFL]
     hint: |
-      {AF} = 5 *AH*.
+      The square {AF|ABFL} = 5 *AH*.
 
   - part: proof
     text: "Therefore the gnomon MNO is quadruple of AH."

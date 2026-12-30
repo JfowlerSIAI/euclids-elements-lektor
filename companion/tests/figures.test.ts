@@ -195,3 +195,45 @@ it.each([
     expect(dividend).toBeCloseTo(quotient * divisor + remainder, 6);
   }
 });
+
+// "ABC ~ DEF" pairs A with D, B with E and C with F, so the sides must be proportional in that order.
+it("triangles called similar or congruent in the notes are named in corresponding order", () => {
+  let found = 0;
+  for (const i of items.values()) {
+    const spec = i.prop?.annotation?.diagram;
+    if (!spec) continue;
+    const at = place(draw(spec, () => 0));
+    for (const step of i.prop!.steps)
+      for (const [text, one, sign, other] of (step.hint ?? "").matchAll(/\{([A-Z]{3})\} ?([~∼≅]) ?\{([A-Z]{3})\}/g)) {
+        const [p, q] = [one, other].map((name) => [...name].map(at));
+        const ratios = [0, 1, 2].map((k) => dist(p[k], p[(k + 1) % 3]) / dist(q[k], q[(k + 1) % 3]));
+        expect(same(ratios), `${i.id} step ${step.number}: ${text} has sides in the ratios ${ratios.map((r) => r.toFixed(3)).join(", ")}`).toBe(true);
+        if (sign === "≅") expect(ratios[0], `${i.id} step ${step.number}: ${text}`).toBeCloseTo(1, 4);
+        found++;
+      }
+  }
+  expect(found).toBeGreaterThan(0);
+});
+
+// K is the side of the excess of the square on FG over the square on GH; FH is the apotome itself.
+it.each(["X.87", "X.90"])("%s: the steps about K light K, whose square is the excess", (id) => {
+  const prop = items.get(id)!.prop!;
+  const spec = prop.annotation!.diagram;
+  const slate = draw(spec, () => 0);
+  const [k, fg, gh] = ["K", "FG", "GH"].map((n) => sizes(slate, spec, n)[0]);
+  expect(k ** 2 / (fg ** 2 - gh ** 2)).toBeCloseTo(1, 4);
+  const about = prop.steps.filter((s) => /\{K\}/.test(s.source));
+  expect(about.length).toBeGreaterThan(2);
+  for (const s of about) expect(s.highlight, `${id} step ${s.number}`).toContain("K");
+});
+
+// Euclid names the square on AB by its diagonal, AF, which is also a line of the figure.
+it("XIII.2: the square AF lights the square, not its diagonal", () => {
+  const prop = items.get("XIII.2")!.prop!;
+  for (const n of [2, 3]) {
+    const step = prop.steps.find((s) => s.number === n)!;
+    expect(step.highlight).toContain("ABFL");
+    expect(step.highlight).not.toContain("AF");
+    expect(step.hint).toContain("{AF|ABFL}");
+  }
+});

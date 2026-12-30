@@ -147,8 +147,9 @@ reconstruction:
   lines:
     - steps: [3, 4, 5, 6, 7, 8, 9, 10, 11]
       text: |
-        Suppose $c = \tfrac{m}{n} a$ with $m \ge 2$. Then $e = \tfrac{m}{n} b$ too, and $c/m : e/m = c : e$ with
-        $c/m < c$: contradicting minimality.
+        Suppose $c = \tfrac{m}{n} a$ with $\tfrac{m}{n}$ in lowest terms and $m \ge 2$. Then $e = \tfrac{m}{n} b$
+        too. From $nc = ma$ and $ne = mb$, $m$ divides both $c$ and $e$, so $c/m$ and $e/m$ are whole numbers.
+        They are in the ratio $c : e$ and $c/m < c$: contradicting minimality.
     - steps: [12, 13, 14]
       text: |
         So $c = \tfrac1n a$, and $e = \tfrac1n b$: $a = nc$, $b = ne$. $\blacksquare$

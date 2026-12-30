@@ -3,8 +3,8 @@ kind: problem
 title: To find the fifth apotome
 
 paraphrase: |
-  Construct a fifth apotome {BC} ([[X.Def.III.5]]): the annex commensurable with the rational line {A}, the excess
-  incommensurable with the whole. Example: $\sqrt6 - 2$.
+  Construct a fifth apotome {BC} = {BG} − *GC* ([[X.Def.III.5]]): the annex *GC* commensurable with the rational
+  line {A}, and $\sqrt{BG^2 - GC^2}$ incommensurable with {BG}. Example: $\sqrt6 - 2$.
 
 diagram:
   width: 280
