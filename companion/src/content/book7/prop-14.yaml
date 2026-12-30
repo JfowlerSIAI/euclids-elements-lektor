@@ -49,7 +49,7 @@ steps:
     text: "Let there be as many numbers as we please A, B, C, and others equal to them in multitude D, E, F, which taken two and two are in the same ratio, so that, as A is to B, so is D to E, and, as B is to C, so is E to F;"
     highlight: [A, B, C, D, E, F]
     hint: |
-      Two rows, {A}, {B}, {C} and {D}, {E}, {F}, with matching successive ratios.
+      Two columns, {A}, {B}, {C} and {D}, {E}, {F}, with matching successive ratios.
 
   - part: specification
     text: "I say that, ex aequali, as A is to C, so also is D to F."
@@ -102,5 +102,5 @@ reconstruction:
 
 commentary: |
   Much shorter than [[V.22]], because alternation for numbers ([[VII.13]]) holds without restriction (in
-  Book V alternation needs the four magnitudes to be of one kind). Euclid shows three numbers in each row;
-  the general case follows the same way.
+  Book V alternation needs the four magnitudes to be of one kind). The figure shows three numbers in each column.
+  The general case follows the same way.

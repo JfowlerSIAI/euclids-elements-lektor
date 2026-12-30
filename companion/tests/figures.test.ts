@@ -171,3 +171,27 @@ it("XII.3: the pyramid is solid, not flat", () => {
   const volume = Math.abs(a.reduce((s, x, i) => s + x * cross[i], 0)) / 6;
   expect(volume).toBeGreaterThan(1e5);
 });
+
+// The hint gives the divisor, dividend and remainder in that order. The portion
+// measured off (BF in VII.1, for instance) would give a remainder of zero.
+it.each([
+  ["VII.1", 5, 3],
+  ["VII.2", 8, 2],
+  ["X.3", 8, 2],
+] as const)("%s step %i: the divisions in the hint leave the drawn remainders", (id, step, count) => {
+  const prop = items.get(id)!.prop!;
+  const spec = prop.annotation!.diagram;
+  const hint = prop.steps.find((s) => s.number === step)!.hint!;
+  const names = [...hint.matchAll(/\{([A-Z]{2})\}/g)].map((m) => m[1]);
+  const slate = draw(spec, () => 0);
+  const length = (name: string) => sizes(slate, spec, name)[0];
+  expect(names.length).toBeGreaterThanOrEqual(count * 3);
+  for (let i = 0; i < 3 * count; i += 3) {
+    const [divisor, dividend, remainder] = names.slice(i, i + 3).map(length);
+    const quotient = Math.round((dividend - remainder) / divisor);
+    expect(quotient).toBeGreaterThan(0);
+    expect(remainder).toBeGreaterThan(0);
+    expect(remainder).toBeLessThan(divisor);
+    expect(dividend).toBeCloseTo(quotient * divisor + remainder, 6);
+  }
+});

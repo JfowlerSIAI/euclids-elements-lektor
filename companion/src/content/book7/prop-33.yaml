@@ -142,10 +142,11 @@ steps:
     text: "therefore H measures A the same number of times that the numbers K, L measure the numbers B, C respectively."
     highlight: [H, A, K, B, L, C]
     hint: |
-      They go into {A}, {B}, {C} equally often ([[VII.20]], tacitly).
+      They go into {A}, {B}, {C} equally often. Compare the two-number case in [[VII.20]].
     gap: |
-      This needs [[VII.20]], which applies to the *least* numbers in the ratio; Euclid should take {H}, {K},
-      {L} to be least.
+      Euclid needs {H}, {K}, {L} to be the *least* triple in this ratio and a version of [[VII.20]] for
+      three numbers. Even in a least triple such as 6, 10, 15, neither adjacent pair need be in lowest
+      terms. The reconstruction below gives the argument for the triple.
 
   - part: construction
     text: "Now, as many times as H measures A, so many units let there be in M;"
@@ -237,11 +238,12 @@ reconstruction:
     - steps: [5, 6, 7]
       text: |
         Let $d = \gcd(a, b, c)$ and $e = a/d$, $f = b/d$, $g = c/d$; then $a : b : c = e : f : g$.
-    - steps: [8, 9, 10, 11, 12, 13, 14, 15]
+    - steps: [8, 9, 10, 11, 12, 13, 14, 15, 16]
       text: |
-        If $h : k : l$ is the same ratio with $h < e$, then $a = mh$, $b = mk$, $c = ml$, so $m$ is a common
-        divisor of $a, b, c$.
-    - steps: [16, 17, 18, 19, 20, 21]
+        If a smaller triple exists, take the least such $h : k : l$, with $h < e$. The common multiplier
+        $m$ is an integer, since its denominator in lowest terms must divide $h$, $k$ and $l$, whose
+        greatest common divisor is $1$. Thus $a = mh$, $b = mk$, $c = ml$, so $m$ divides all three.
+    - steps: [17, 18, 19, 20, 21, 22]
       text: |
         $ed = a = hm$ and $h < e$ give $m > d$: contradiction. $\blacksquare$
 

@@ -64,9 +64,11 @@ diagram:
     - "N3;point;cutoff;N2,X1,B0,B1;0"
     - "N;line;connect;N0,N3;black;0;magenta"
   caption: |
-    {D} is constructed so that $A : B = C : D$, and {F} a little longer than would make $E : F$ the same, so
-    that $E : F$ is less. {G}, {H} are twice {C}, {E}; {K}, {L} three times {D}, {F}; {M} is twice {A} and {N} three
-    times {B}.
+    {D} is constructed so that $A : B = C : D$. Keep {F} long enough that $E : F < C : D$, as at the start.
+    {G}, {H}, {M} are twice {C}, {E}, {A} respectively, and {K}, {L}, {N} three times {D}, {F}, {B}.
+    These multiples give {G} greater than {K} and {H} at most {L} exactly when $E/F \le 3/2 < C/D$.
+    Keep the rows of copies in view. Other positions satisfying the hypothesis may need different
+    multiples for [[V.Def.7]].
 
 steps:
   - part: enunciation

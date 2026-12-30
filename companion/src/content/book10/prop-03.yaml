@@ -33,7 +33,8 @@ diagram:
     - "AF;line;connect;A,F;0;0;0"
   aliases: { DE: ED, CE: EC }
   caption: |
-    {AB} measures {ED} leaving {EC}; {EC} measures {FB} leaving {AF}; {AF} measures {CE} exactly.
+    In the starting position {ED} is twice {AB} and {FB} twice the remainder {EC}. The next remainder {AF}
+    measures {CE} exactly. Dragging an endpoint can change the quotients or require more divisions.
 
 steps:
   - part: enunciation
@@ -90,7 +91,8 @@ steps:
     text: "let AB, measuring ED, leave EC less than itself, let EC, measuring FB, leave AF less than itself, and let AF measure CE."
     highlight: [ED, EC, FB, AF]
     hint: |
-      In the figure: {AB} into {ED} leaves {EC}; {EC} into {FB} leaves {AF}; {AF} measures {CE}.
+      In the case Euclid takes, {AB} goes into {CD} leaving {EC}, then {EC} into {AB} leaving {AF}.
+      Now {AF} measures {CE}.
 
   - part: proof
     text: "Since, then, AF measures CE, while CE measures FB, therefore AF will also measure FB."

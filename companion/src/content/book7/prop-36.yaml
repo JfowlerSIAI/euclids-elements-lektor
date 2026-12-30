@@ -43,7 +43,8 @@ diagram:
     - "F2;point;lineSlider;F0,F3,150,0;0"
     - "F;line;connect;F1,F2;black"
   caption: |
-    {D} = lcm({A}, {B}); {E} = lcm({D}, {C}). {F} is the supposed smaller common multiple.
+    {D} = lcm({A}, {B}). When {C} measures {D}, {E} stands for a supposed common multiple smaller than {D}.
+    In the second case (step 14 onwards), {E} = lcm({D}, {C}) and {F} is the supposed smaller common multiple.
 
 steps:
   - part: enunciation
@@ -212,7 +213,7 @@ steps:
 
 reconstruction:
   lines:
-    - steps: [4, 15, 16, 17]
+    - steps: [3, 4, 14, 15, 16, 17]
       text: |
         Let $d = \operatorname{lcm}(a, b)$, $e = \operatorname{lcm}(d, c)$ ($e = d$ if $c \mid d$). Then $a,
         b, c \mid e$.

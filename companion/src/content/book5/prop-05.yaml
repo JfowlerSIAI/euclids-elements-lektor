@@ -38,7 +38,8 @@ diagram:
     GC: CG
     DF: FD
   caption: |
-    Slide {C}, {F}, {D}. {AE} is three times {CF}, {EB} three times {CG}; the proof shows {CG} must equal {FD}.
+    Slide {C}, {F}, {D}, keeping them in that order from left to right. Then {G} lies to the left of {C}.
+    {AE} is three times {CF}, {EB} three times {CG}. The proof shows {CG} must equal {FD}.
 
   equal:
     - [CD, GF]

@@ -56,8 +56,9 @@ diagram:
     CL: LC
   given: [A, B, C, D, E, F, ABC, ACD, ACBE, ACDF, BC, CD, BD]
   caption: |
-    Drag {A} (the common vertex) and the points {B}, {C}, {D} on the base line. {BG}, {GH} copy {BC}; {DK}, {KL} copy
-    {CD}. Whenever the base {HC} is longer than {CL}, the triangle {AHC} is larger than {ALC}.
+    Drag the common vertex {A} or slide {B}, {C}, {D} along the base line, keeping them in that order from
+    left to right. {BG}, {GH} copy {BC} and {DK}, {KL} copy {CD}. Whenever the base {HC} is longer than {CL},
+    the triangle {AHC} is larger than {ALC}.
   readouts:
     - ["BC : CD", "ABC : ACD", "EC : CF"]
 
@@ -77,7 +78,8 @@ steps:
     text: "Triangles and parallelograms which are under the same height are to one another as their bases."
     highlight: [ABC, ACD, BC, CD]
     hint: |
-      The bridge from Book V to geometry: areas of the same height are proportional to their bases.
+      Triangles of the same height have areas proportional to their bases. The same holds for
+      parallelograms of the same height.
     explain:
       implicit: |
         A ratio between two *areas* is set equal to a ratio between two *lines* — magnitudes of different
@@ -207,12 +209,13 @@ reconstruction:
         The parallelograms are $h\cdot BC$ and $h\cdot CD$: the same ratio. $\blacksquare$
   closing: |
     The modern proof uses the area formula, which presupposes real numbers for lengths and areas.
-    Euclid's proof needs neither: it checks [[V.Def.5]] directly, using only [[I.38]].
+    Euclid checks [[V.Def.5]] directly for the triangles using [[I.38]]. Each parallelogram is twice
+    its triangle ([[I.41]]), so [[V.15]] and [[V.11]] give the same ratio for the parallelograms.
 
 commentary: |
-  VI.1 is the foundation of Book VI. Book I could only say when areas are *equal*; with [[V.Def.5]],
-  Euclid can now say when areas are *proportional*. Every similarity theorem that follows rests on it,
-  through [[VI.2]].
+  VI.1 is the foundation of Book VI. The equal-area results of Book I now yield a proportion for two triangles
+  of the same height, and likewise for two parallelograms. Through [[VI.2]] this supports many later
+  results on similarity.
 
   Joyce notes that the same pattern of proof — multiples on one side match multiples on the other — returns
   in [[VI.33]] (angles and arcs), and for solids in Books XI and XII.
