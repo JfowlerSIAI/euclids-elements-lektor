@@ -53,17 +53,22 @@ export function ApplicationGraph({ mode }: { mode: "greatest" | "defect" | "exce
 
   // Roots of f(x) = C.
   const disc = excess ? 1 + (4 * C) / k : 1 - (4 * C) / k;
-  const roots = excess ? [(-1 + Math.sqrt(disc)) / 2] : disc >= 0 ? [(1 + Math.sqrt(disc)) / 2, (1 - Math.sqrt(disc)) / 2] : [];
+  const roots =
+    mode === "greatest" || disc < 0 ? [] :
+    excess ? [(-1 + Math.sqrt(disc)) / 2] :
+    [(1 + Math.sqrt(disc)) / 2, (1 - Math.sqrt(disc)) / 2];
   const cut = mode === "greatest" ? "K" : excess ? "P" : "S";
 
   // Picture of the application on AB.
   const PW = 300;
-  const span = excess ? 2 : 1;
+  // At the highest C in VI.29, BP solves x(1 + x) = 0.98 × 2.16, so x ≈ 1.03844.
+  const xMax = excess ? 1.04 : 1;
+  const span = excess ? 1 + xMax : 1;
   // One scale for both directions, so the defect keeps the shape of D; the
   // picture is as tall as the tallest figure the slider can make.
-  const u = Math.min((PW - 40) / span, 120 / k);
+  const u = Math.min((PW - 40) / span, 120 / (k * xMax));
   const ox = 18;
-  const base = k * u + 8;
+  const base = k * xMax * u + 8;
   const picH = base + 20;
   const X = (t: number) => ox + t * u;
   const h = excess ? k * x * u : k * (1 - x) * u;
@@ -75,7 +80,6 @@ export function ApplicationGraph({ mode }: { mode: "greatest" | "defect" | "exce
   const GH = 150;
   const gx = 26;
   const gy = 8;
-  const xMax = 1;
   const PX = (t: number) => gx + (t / xMax) * (GW - gx - 8);
   const PY = (v: number) => gy + (GH - gy - 20) * (1 - v / yMax);
   const curve = Array.from({ length: 81 }, (_, i) => {
@@ -83,7 +87,10 @@ export function ApplicationGraph({ mode }: { mode: "greatest" | "defect" | "exce
     return `${i ? "L" : "M"}${PX(t).toFixed(1)},${PY(f(t)).toFixed(1)}`;
   }).join("");
 
-  const onRoot = roots.some((r) => near(r, x, 4e-3));
+  const area = f(x);
+  const onRoot = roots.length > 0 && near(area, C, 8 * Number.EPSILON);
+  // Equal areas must round alike, including at a display midpoint.
+  const shownArea = fmt(onRoot ? C : area);
 
   return (
     <div className="wg">
@@ -159,13 +166,13 @@ export function ApplicationGraph({ mode }: { mode: "greatest" | "defect" | "exce
           </>
         ) : excess ? (
           <>
-            Applied figure: {fmt(f(x))}, <I>C</I> = {fmt(C)}
+            Applied figure: {shownArea}, <I>C</I> = {fmt(C)}
             {onRoot ? <b> — equal: this is the application.</b> : "."} The curve rises without limit, so the line <I>C</I> always
             meets it once: VI.29 has no condition.
           </>
         ) : roots.length ? (
           <>
-            Applied figure: {fmt(f(x))}, <I>C</I> = {fmt(C)}
+            Applied figure: {shownArea}, <I>C</I> = {fmt(C)}
             {onRoot ? <b> — equal: this is an application.</b> : "."} Two points work: Euclid constructs the one with{" "}
             <I>AS</I> longer than the half; the other is its mirror image.
           </>
@@ -178,7 +185,7 @@ export function ApplicationGraph({ mode }: { mode: "greatest" | "defect" | "exce
       </p>
 
       <div className="wg-sliders">
-        <Slider label={excess ? <>BP</> : <>A{cut}</>} value={x} min={0} max={1} step={0.005} onChange={setX} show={fmt(x, 2)} />
+        <Slider label={excess ? <>BP</> : <>A{cut}</>} value={x} min={0} max={xMax} step={0.005} onChange={setX} show={fmt(x, 2)} />
         {mode !== "greatest" && <Slider label={<I>C</I>} value={cFrac} min={0.02} max={0.98} step={0.005} onChange={setCFrac} show={fmt(C, 2)} />}
         <Slider label={<>shape of <I>D</I></>} value={k} min={0.3} max={2} step={0.05} onChange={setK} show={`1 : ${fmt(k, 2)}`} />
       </div>
@@ -388,11 +395,14 @@ export function GoldenSection() {
     const less = whole - greater;
     if (greater <= 0 || less <= 0) break;
     levels.push({ whole, greater, less });
+    // Keep the equal-parts row. Its next remainder is mathematically zero.
+    if (near(greater, less, 16 * Number.EPSILON)) break;
     const g2 = Math.max(less, greater - less);
     whole = greater;
     greater = g2;
   }
-  const exact = near(t, PHI_INV, 1e-3);
+  // Slider cuts are rational, as are all their successive remainders.
+  const exact = t === PHI_INV;
   const W = 290;
   return (
     <div className="wg">
@@ -426,7 +436,7 @@ export function GoldenSection() {
             const r1 = l.whole / l.greater;
             const r2 = l.greater / l.less;
             return (
-              <tr key={i} className={near(r1, r2, 1e-3) ? "agree" : ""}>
+              <tr key={i} className={exact ? "agree" : ""}>
                 <td>{i === 0 ? <I>AB</I> : `cut ${i}`}</td>
                 <td>{fmt(r1)}</td>
                 <td>{fmt(r2)}</td>
@@ -443,12 +453,12 @@ export function GoldenSection() {
           </>
         ) : (
           <>
-            The two ratios differ, and each further cut makes them wander further. Only one point of <I>AB</I> makes them equal (VI.30).
+            The two ratios differ. Further cuts can bring them closer together or farther apart. Only one point of <I>AB</I> makes them equal (VI.30).
           </>
         )}
       </p>
       <div className="wg-sliders">
-        <Slider label={<I>AC</I>} value={t} min={0.52} max={0.9} step={0.002} onChange={setT} show={`${fmt(t, 3)} AB`} />
+        <Slider label={<I>AC</I>} value={t} min={0.52} max={0.9} step={0.002} onChange={setT} show={`${fmt(t, 3)}${exact ? "…" : ""} AB`} />
       </div>
       <div className="mg-presets">
         <button type="button" className={`btn-quiet small${exact ? " on" : ""}`} onClick={() => setT(PHI_INV)}>
